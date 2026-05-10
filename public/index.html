@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J.Dall'Agnol Imóveis — Consultor Imobiliário IA</title>
+<meta name="description" content="Encontre o imóvel perfeito em Concórdia com inteligência artificial. Consultoria premium, busca inteligente e atendimento personalizado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   J.Dall'Agnol Imóveis — Design System
+   Dark Luxury × Gold Accent
+   ═══════════════════════════════════════════ */
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  /* Brand */
+  --brand-900:#0A1628;
+  --brand-800:#0F2440;
+  --brand-700:#152D50;
+  --brand-600:#1B3A5C;
+  --brand-500:#2A5A8C;
+  --brand-400:#4A7AB5;
+  --brand-300:#7BA3D4;
+
+  /* Gold */
+  --gold-500:#C8A45C;
+  --gold-400:#D4B76E;
+  --gold-300:#E8C878;
+  --gold-200:#F0D99A;
+  --gold-100:#F8EDCC;
+
+  /* Neutral */
+  --neutral-900:#111318;
+  --neutral-800:#1A1D24;
+  --neutral-700:#2A2D35;
+  --neutral-600:#4A4D55;
+  --neutral-500:#6B7280;
+  --neutral-400:#9CA3AF;
+  --neutral-300:#D1D5DB;
+  --neutral-200:#E5E7EB;
+  --neutral-100:#F3F4F6;
+  --neutral-50:#F9FAFB;
+
+  /* Semantic */
+  --success:#22C55E;
+  --warning:#F59E0B;
+  --error:#EF4444;
+  --info:#3B82F6;
+
+  /* Surfaces */
+  --bg:#0A0D14;
+  --surface:#111318;
+  --surface-elevated:#1A1D24;
+  --surface-glass:rgba(17,19,24,.85);
+
+  /* Typography */
+  --font:'Inter',system-ui,-apple-system,sans-serif;
+  --font-display:'Playfair Display',Georgia,'Times New Roman',serif;
+
+  /* Spacing */
+  --space-xs:.25rem;
+  --space-sm:.5rem;
+  --space-md:1rem;
+  --space-lg:1.5rem;
+  --space-xl:2rem;
+  --space-2xl:3rem;
+  --space-3xl:4rem;
+
+  /* Radius */
+  --radius-sm:8px;
+  --radius:12px;
+  --radius-lg:16px;
+  --radius-xl:24px;
+  --radius-full:9999px;
+
+  /* Shadows */
+  --shadow-sm:0 1px 3px rgba(0,0,0,.3);
+  --shadow:0 4px 16px rgba(0,0,0,.4);
+  --shadow-lg:0 8px 32px rgba(0,0,0,.5);
+  --shadow-glow:0 0 40px rgba(200,164,92,.15);
+}
+
+html{font-size:16px;scroll-behavior:smooth}
+body{
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--neutral-200);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* ── Selection ── */
+::selection{background:var(--gold-500);color:var(--brand-900)}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--neutral-700);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--neutral-600)}
+
+/* ── Utility ── */
+.container{max-width:1200px;margin:0 auto;padding:0 var(--space-lg)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+/* ═══════════════════════════════════════════
+   HEADER
+   ═══════════════════════════════════════════ */
+.header{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:var(--surface-glass);
+  backdrop-filter:blur(20px) saturate(180%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  border-bottom:1px solid rgba(255,255,255,.06);
+  transition:all .3s ease;
+}
+.header.scrolled{background:rgba(10,13,20,.95);box-shadow:var(--shadow)}
+.header-inner{
+  max-width:1200px;margin:0 auto;padding:0 var(--space-lg);
+  display:flex;align-items:center;justify-content:space-between;
+  height:72px;
+}
+
+/* Logo */
+.logo{display:flex;align-items:center;gap:var(--space-md);text-decoration:none}
+.logo-mark{
+  width:44px;height:44px;
+  background:linear-gradient(135deg,var(--gold-500),var(--gold-300));
+  border-radius:10px;
+  display:grid;place-items:center;
+  font-family:var(--font-display);
+  font-weight:700;font-size:1.1rem;
+  color:var(--brand-900);
+  box-shadow:0 4px 12px rgba(200,164,92,.3);
+}
+.logo-text-group{display:flex;flex-direction:column;line-height:1.1}
+.logo-brand{font-family:var(--font-display);color:#fff;font-size:1.15rem;font-weight:600;letter-spacing:.01em}
+.logo-sub{color:var(--gold-400);font-size:.6rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase}
+
+/* Nav */
+.nav{display:flex;align-items:center;gap:var(--space-xs)}
+.nav a{
+  color:var(--neutral-400);text-decoration:none;
+  font-size:.82rem;font-weight:500;
+  padding:.5rem .85rem;border-radius:var(--radius-sm);
+  transition:all .2s;
+}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.nav a.active{color:var(--gold-400)}
+
+/* CTA */
+.btn-cta{
+  display:inline-flex;align-items:center;gap:var(--space-sm);
+  background:linear-gradient(135deg,var(--gold-500),var(--gold-400));
+  color:var(--brand-900);
+  padding:.65rem 1.4rem;border-radius:var(--radius-sm);
+  font-weight:600;font-size:.82rem;
+  text-decoration:none;border:none;cursor:pointer;
+  transition:all .25s ease;
+  box-shadow:0 2px 8px rgba(200,164,92,.2);
+}
+.btn-cta:hover{
+  transform:translateY(-2px);
+  box-shadow:0 6px 20px rgba(200,164,92,.35);
+}
+.btn-cta:active{transform:translateY(0)}
+
+/* Mobile menu */
+.menu-toggle{display:none;background:none;border:none;color:#fff;font-size:1.5rem;cursor:pointer}
+
+/* ═══════════════════════════════════════════
+   HERO
+   ═══════════════════════════════════════════ */
+.hero{
+  position:relative;
+  min-height:100vh;
+  display:flex;align-items:center;
+  overflow:hidden;
+  padding-top:72px;
+}
+
+/* Video BG placeholder */
+.hero-bg{
+  position:absolute;inset:0;z-index:0;
+  background:linear-gradient(135deg,var(--brand-900) 0%,#0a1628 40%,#0f1a2e 100%);
+}
+.hero-bg::after{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 40%,rgba(200,164,92,.08) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 80% at 20% 80%,rgba(42,90,140,.1) 0%,transparent 60%);
+}
+
+/* Animated grid */
+.hero-grid{
+  position:absolute;inset:0;z-index:1;
+  background-image:
+    linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,black 20%,transparent 70%);
+  -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,black 20%,transparent 70%);
+  animation:gridShift 20s linear infinite;
+}
+@keyframes gridShift{0%{transform:translate(0,0)}100%{transform:translate(60px,60px)}}
+
+/* Floating orbs */
+.orb{
+  position:absolute;border-radius:50%;
+  filter:blur(80px);
+  animation:orbFloat 8s ease-in-out infinite;
+  z-index:1;
+}
+.orb-1{width:400px;height:400px;background:rgba(200,164,92,.06);top:10%;right:10%;animation-delay:0s}
+.orb-2{width:300px;height:300px;background:rgba(42,90,140,.08);bottom:20%;left:5%;animation-delay:3s}
+.orb-3{width:200px;height:200px;background:rgba(200,164,92,.04);top:50%;left:40%;animation-delay:6s}
+@keyframes orbFloat{
+  0%,100%{transform:translate(0,0) scale(1)}
+  33%{transform:translate(30px,-20px) scale(1.05)}
+  66%{transform:translate(-20px,30px) scale(.95)}
+}
+
+.hero-content{
+  position:relative;z-index:10;
+  max-width:1200px;margin:0 auto;padding:var(--space-3xl) var(--space-lg);
+  display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3xl);align-items:center;
+}
+
+.hero-left{max-width:560px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:var(--space-sm);
+  background:rgba(200,164,92,.1);
+  border:1px solid rgba(200,164,92,.2);
+  padding:.4rem 1rem;border-radius:var(--radius-full);
+  font-size:.72rem;font-weight:600;
+  color:var(--gold-400);
+  letter-spacing:.06em;text-transform:uppercase;
+  margin-bottom:var(--space-xl);
+  animation:fadeUp .6s ease both;
+}
+.hero-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--gold-500);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+.hero h1{
+  font-family:var(--font-display);
+  font-size:clamp(2.4rem,5vw,3.8rem);
+  font-weight:700;line-height:1.1;
+  color:#fff;
+  margin-bottom:var(--space-lg);
+  animation:fadeUp .6s ease .1s both;
+}
+.hero h1 em{
+  font-style:italic;
+  background:linear-gradient(135deg,var(--gold-400),var(--gold-200));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-sub{
+  font-size:1.05rem;color:var(--neutral-400);
+  line-height:1.7;margin-bottom:var(--space-2xl);
+  max-width:480px;
+  animation:fadeUp .6s ease .2s both;
+}
+
+.hero-actions{
+  display:flex;gap:var(--space-md);flex-wrap:wrap;
+  animation:fadeUp .6s ease .3s both;
+}
+
+.btn-primary{
+  display:inline-flex;align-items:center;gap:var(--space-sm);
+  background:linear-gradient(135deg,var(--gold-500),var(--gold-400));
+  color:var(--brand-900);
+  padding:.85rem 2rem;border-radius:var(--radius);
+  font-weight:700;font-size:.9rem;
+  text-decoration:none;border:none;cursor:pointer;
+  transition:all .3s ease;
+  box-shadow:0 4px 16px rgba(200,164,92,.25);
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(200,164,92,.4)}
+
+.btn-secondary{
+  display:inline-flex;align-items:center;gap:var(--space-sm);
+  background:rgba(255,255,255,.06);
+  color:#fff;
+  padding:.85rem 2rem;border-radius:var(--radius);
+  font-weight:600;font-size:.9rem;
+  text-decoration:none;border:1px solid rgba(255,255,255,.1);
+  cursor:pointer;transition:all .3s ease;
+}
+.btn-secondary:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)}
+
+/* Hero right — Stats */
+.hero-right{
+  display:flex;flex-direction:column;gap:var(--space-lg);
+  animation:fadeUp .6s ease .4s both;
+}
+.stat-card{
+  background:var(--surface-elevated);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:var(--radius-lg);
+  padding:var(--space-lg) var(--space-xl);
+  display:flex;align-items:center;gap:var(--space-lg);
+  transition:all .3s;
+}
+.stat-card:hover{border-color:rgba(200,164,92,.2);box-shadow:var(--shadow-glow)}
+.stat-icon{
+  width:52px;height:52px;
+  background:linear-gradient(135deg,rgba(200,164,92,.15),rgba(200,164,92,.05));
+  border-radius:var(--radius);
+  display:grid;place-items:center;
+  font-size:1.5rem;flex-shrink:0;
+}
+.stat-number{font-size:1.8rem;font-weight:700;color:#fff;line-height:1}
+.stat-label{font-size:.8rem;color:var(--neutral-400);margin-top:.2rem}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ═══════════════════════════════════════════
+   FEATURES
+   ═══════════════════════════════════════════ */
+.features{
+  padding:var(--space-3xl) 0;
+  background:linear-gradient(180deg,var(--bg) 0%,var(--surface) 100%);
+}
+.features-header{text-align:center;margin-bottom:var(--space-3xl)}
+.features-header .overline{
+  font-size:.7rem;font-weight:600;
+  color:var(--gold-400);
+  text-transform:uppercase;letter-spacing:.15em;
+  margin-bottom:var(--space-sm);
+}
+.features-header h2{
+  font-family:var(--font-display);
+  font-size:2.2rem;font-weight:700;color:#fff;
+}
+.features-header p{
+  color:var(--neutral-400);max-width:520px;margin:var(--space-md) auto 0;
+  font-size:.95rem;
+}
+
+.features-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:var(--space-lg);
+}
+.feat-card{
+  background:var(--surface-elevated);
+  border:1px solid rgba(255,255,255,.05);
+  border-radius:var(--radius-lg);
+  padding:var(--space-xl);
+  transition:all .35s ease;
+  position:relative;overflow:hidden;
+}
+.feat-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold-500),transparent);
+  opacity:0;transition:opacity .35s;
+}
+.feat-card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(200,164,92,.15);
+  box-shadow:0 12px 40px rgba(0,0,0,.3);
+}
+.feat-card:hover::before{opacity:1}
+
+.feat-icon{
+  width:56px;height:56px;
+  background:linear-gradient(135deg,rgba(200,164,92,.12),rgba(200,164,92,.04));
+  border-radius:var(--radius);
+  display:grid;place-items:center;
+  font-size:1.5rem;margin-bottom:var(--space-lg);
+}
+.feat-card h3{font-size:1rem;font-weight:600;color:#fff;margin-bottom:var(--space-sm)}
+.feat-card p{font-size:.85rem;color:var(--neutral-400);line-height:1.6}
+
+/* ═══════════════════════════════════════════
+   CHAT WIDGET (Floating)
+   ═══════════════════════════════════════════ */
+
+/* Toggle button */
+.chat-toggle{
+  position:fixed;bottom:28px;right:28px;z-index:9999;
+  width:64px;height:64px;
+  background:linear-gradient(135deg,var(--gold-500),var(--gold-400));
+  border:none;border-radius:50%;
+  cursor:pointer;
+  display:grid;place-items:center;
+  box-shadow:0 6px 24px rgba(200,164,92,.4);
+  transition:all .3s ease;
+}
+.chat-toggle:hover{transform:scale(1.1);box-shadow:0 8px 32px rgba(200,164,92,.5)}
+.chat-toggle:active{transform:scale(.95)}
+.chat-toggle svg{width:28px;height:28px;fill:var(--brand-900)}
+.chat-toggle .close-icon{display:none}
+.chat-toggle.open .chat-icon{display:none}
+.chat-toggle.open .close-icon{display:block}
+
+/* Notification badge */
+.chat-toggle .badge{
+  position:absolute;top:-4px;right:-4px;
+  width:20px;height:20px;
+  background:var(--error);
+  border-radius:50%;border:2px solid var(--bg);
+  font-size:.6rem;font-weight:700;color:#fff;
+  display:grid;place-items:center;
+  animation:badgePop .3s ease;
+}
+@keyframes badgePop{from{transform:scale(0)}to{transform:scale(1)}}
+
+/* Chat panel */
+.chat-panel{
+  position:fixed;bottom:104px;right:28px;z-index:9998;
+  width:420px;height:600px;
+  background:var(--surface);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:var(--radius-xl);
+  box-shadow:0 16px 64px rgba(0,0,0,.6);
+  display:flex;flex-direction:column;
+  overflow:hidden;
+  transform:scale(0) translateY(20px);
+  transform-origin:bottom right;
+  opacity:0;
+  transition:all .35s cubic-bezier(.34,1.56,.64,1);
+  pointer-events:none;
+}
+.chat-panel.open{
+  transform:scale(1) translateY(0);
+  opacity:1;
+  pointer-events:auto;
+}
+
+/* Chat header */
+.chat-header{
+  padding:var(--space-lg);
+  background:linear-gradient(135deg,var(--brand-800),var(--brand-900));
+  border-bottom:1px solid rgba(255,255,255,.06);
+  display:flex;align-items:center;gap:var(--space-md);
+}
+.chat-avatar{
+  width:44px;height:44px;
+  background:linear-gradient(135deg,var(--gold-500),var(--gold-300));
+  border-radius:12px;
+  display:grid;place-items:center;
+  font-family:var(--font-display);
+  font-weight:700;font-size:.85rem;
+  color:var(--brand-900);
+  position:relative;
+}
+.chat-avatar .online{
+  position:absolute;bottom:-2px;right:-2px;
+  width:12px;height:12px;
+  background:var(--success);
+  border-radius:50%;
+  border:2px solid var(--brand-800);
+}
+.chat-header-info h3{font-size:.95rem;font-weight:600;color:#fff}
+.chat-header-info p{font-size:.72rem;color:var(--gold-400)}
+
+/* Messages */
+.chat-messages{
+  flex:1;padding:var(--space-lg);
+  overflow-y:auto;
+  display:flex;flex-direction:column;gap:var(--space-md);
+}
+
+/* Message bubble */
+.msg{display:flex;gap:var(--space-sm);max-width:88%;animation:msgIn .3s ease both}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.msg.bot{align-self:flex-start}
+.msg.user{align-self:flex-end;flex-direction:row-reverse}
+
+.msg-avatar{
+  width:28px;height:28px;
+  border-radius:8px;flex-shrink:0;
+  display:grid;place-items:center;
+  font-size:.6rem;font-weight:700;
+}
+.msg.bot .msg-avatar{background:var(--brand-700);color:var(--gold-400)}
+.msg.user .msg-avatar{background:var(--gold-500);color:var(--brand-900)}
+
+.msg-content{display:flex;flex-direction:column;gap:4px}
+.msg-bubble{
+  padding:.75rem 1rem;
+  border-radius:var(--radius);
+  font-size:.85rem;line-height:1.55;
+}
+.msg.bot .msg-bubble{
+  background:var(--surface-elevated);
+  color:var(--neutral-200);
+  border-bottom-left-radius:4px;
+}
+.msg.user .msg-bubble{
+  background:linear-gradient(135deg,var(--brand-600),var(--brand-700));
+  color:#fff;
+  border-bottom-right-radius:4px;
+}
+.msg-time{font-size:.6rem;color:var(--neutral-600);padding:0 .25rem}
+.msg.user .msg-time{text-align:right}
+
+/* Property cards in chat */
+.prop-cards{display:flex;flex-direction:column;gap:var(--space-sm);margin-top:var(--space-sm)}
+.prop-card{
+  background:var(--surface-elevated);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:var(--radius);
+  overflow:hidden;cursor:pointer;
+  transition:all .2s;
+}
+.prop-card:hover{border-color:rgba(200,164,92,.2);transform:translateY(-2px)}
+.prop-card-inner{display:flex;gap:var(--space-sm)}
+.prop-img{width:100px;height:80px;object-fit:cover;flex-shrink:0}
+.prop-info{padding:var(--space-sm);flex:1;min-width:0}
+.prop-tag{
+  display:inline-block;
+  background:var(--gold-500);color:var(--brand-900);
+  font-size:.55rem;font-weight:700;
+  padding:2px 6px;border-radius:4px;
+  text-transform:uppercase;letter-spacing:.05em;
+}
+.prop-info h4{font-size:.78rem;font-weight:600;color:#fff;margin:4px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prop-meta{font-size:.65rem;color:var(--neutral-500);display:flex;gap:var(--space-sm)}
+.prop-price{font-size:.85rem;font-weight:700;color:var(--gold-400);margin-top:4px}
+
+/* Suggestions */
+.suggestions{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--space-sm)}
+.sug-chip{
+  background:rgba(200,164,92,.08);
+  border:1px solid rgba(200,164,92,.2);
+  color:var(--gold-400);
+  padding:.35rem .75rem;
+  border-radius:var(--radius-full);
+  font-size:.72rem;font-weight:500;
+  cursor:pointer;
+  transition:all .2s;
+}
+.sug-chip:hover{background:var(--gold-500);color:var(--brand-900);border-color:var(--gold-500)}
+
+/* Typing */
+.typing{display:flex;gap:4px;padding:.75rem 1rem;background:var(--surface-elevated);border-radius:var(--radius);border-bottom-left-radius:4px;width:fit-content}
+.typing span{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--neutral-500);
+  animation:typingDot 1.4s infinite;
+}
+.typing span:nth-child(2){animation-delay:.2s}
+.typing span:nth-child(3){animation-delay:.4s}
+@keyframes typingDot{0%,60%,100%{transform:translateY(0);opacity:.3}30%{transform:translateY(-5px);opacity:1}}
+
+/* Chat input */
+.chat-input{
+  padding:var(--space-md) var(--space-lg);
+  border-top:1px solid rgba(255,255,255,.06);
+  background:var(--surface);
+}
+.chat-input-row{display:flex;gap:var(--space-sm);align-items:flex-end}
+.chat-input input{
+  flex:1;
+  background:var(--surface-elevated);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:var(--radius);
+  padding:.75rem 1rem;
+  font-family:var(--font);
+  font-size:.85rem;color:#fff;
+  outline:none;
+  transition:border-color .2s;
+}
+.chat-input input:focus{border-color:var(--gold-500)}
+.chat-input input::placeholder{color:var(--neutral-600)}
+.chat-send{
+  width:42px;height:42px;
+  background:linear-gradient(135deg,var(--gold-500),var(--gold-400));
+  border:none;border-radius:var(--radius);
+  cursor:pointer;
+  display:grid;place-items:center;
+  transition:all .2s;flex-shrink:0;
+}
+.chat-send:hover{transform:scale(1.05)}
+.chat-send:active{transform:scale(.95)}
+.chat-send:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.chat-send svg{width:18px;height:18px;fill:var(--brand-900)}
+
+.chat-footer{
+  text-align:center;
+  padding:var(--space-xs) 0 0;
+  font-size:.6rem;color:var(--neutral-600);
+}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════════ */
+.footer{
+  background:var(--surface);
+  border-top:1px solid rgba(255,255,255,.05);
+  padding:var(--space-3xl) 0 var(--space-xl);
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:var(--space-2xl);
+  margin-bottom:var(--space-2xl);
+}
+.footer-brand p{color:var(--neutral-400);font-size:.85rem;margin-top:var(--space-md);max-width:300px;line-height:1.6}
+.footer h4{
+  font-size:.72rem;font-weight:600;
+  color:var(--gold-400);
+  text-transform:uppercase;letter-spacing:.1em;
+  margin-bottom:var(--space-md);
+}
+.footer a{color:var(--neutral-400);text-decoration:none;font-size:.85rem;display:block;padding:3px 0;transition:color .2s}
+.footer a:hover{color:#fff}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.05);
+  padding-top:var(--space-lg);
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:.75rem;color:var(--neutral-600);
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════ */
+@media(max-width:1024px){
+  .hero-content{grid-template-columns:1fr;text-align:center}
+  .hero-left{max-width:100%}
+  .hero-sub{margin-left:auto;margin-right:auto}
+  .hero-actions{justify-content:center}
+  .hero-right{display:none}
+  .features-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+
+@media(max-width:768px){
+  .nav{display:none}
+  .menu-toggle{display:block}
+  .hero h1{font-size:2rem}
+  .features-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;gap:var(--space-sm);text-align:center}
+
+  .chat-panel{
+    bottom:0;right:0;left:0;
+    width:100%;height:100%;
+    border-radius:0;
+    transform:translateY(100%);
+  }
+  .chat-panel.open{transform:translateY(0)}
+  .chat-toggle{bottom:20px;right:20px}
+}
+</style>
+</head>
+<body>
+
+<!-- ════════ HEADER ════════ -->
+<header class="header" id="header">
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-mark">JA</div>
+      <div class="logo-text-group">
+        <span class="logo-brand">J.Dall'Agnol</span>
+        <span class="logo-sub">Imóveis Premium</span>
+      </div>
+    </a>
+
+    <nav class="nav">
+      <a href="#" class="active">Início</a>
+      <a href="#">Comprar</a>
+      <a href="#">Alugar</a>
+      <a href="#">Lançamentos</a>
+      <a href="#">Financiamento</a>
+      <a href="#">Sobre</a>
+      <a href="#">Contato</a>
+    </nav>
+
+    <a href="#" class="btn-cta" onclick="openChat();return false">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Falar com Consultor IA
+    </a>
+
+    <button class="menu-toggle" onclick="document.querySelector('.nav').classList.toggle('show')">☰</button>
+  </div>
+</header>
+
+<!-- ════════ HERO ════════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Consultor IA Online
+      </div>
+
+      <h1>Encontre o imóvel <em>perfeito</em> com inteligência artificial</h1>
+
+      <p class="hero-sub">
+        Nosso consultor IA entende suas necessidades, aprende suas preferências
+        e encontra as melhores opções em Concórdia e região. Atendimento premium,
+        resposta instantânea.
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="openChat()">
+          💬 Conversar com o Consultor IA
+        </button>
+        <a href="#" class="btn-secondary">
+          📋 Ver Imóveis em Destaque
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="stat-card">
+        <div class="stat-icon">🏠</div>
+        <div>
+          <div class="stat-number">150+</div>
+          <div class="stat-label">Imóveis disponíveis</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🤖</div>
+        <div>
+          <div class="stat-number">24/7</div>
+          <div class="stat-label">Atendimento inteligente</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⚡</div>
+        <div>
+          <div class="stat-number">&lt;2s</div>
+          <div class="stat-label">Tempo de resposta</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ FEATURES ════════ -->
+<section class="features">
+  <div class="container">
+    <div class="features-header">
+      <div class="overline">Diferenciais</div>
+      <h2>Tecnologia a favor do seu imóvel</h2>
+      <p>Combinamos inteligência artificial com atendimento humano para uma experiência imobiliária única.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feat-card">
+        <div class="feat-icon">🧠</div>
+        <h3>IA Contextual</h3>
+        <p>Nossa IA entende linguagem natural, aprende suas preferências e faz recomendações personalizadas a cada interação.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🎯</div>
+        <h3>Match Inteligente</h3>
+        <p>Algoritmo que cruza seu perfil com nossa base de imóveis para encontrar as melhores compatibilidades automaticamente.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">💰</div>
+        <h3>Simulação de Financiamento</h3>
+        <p>Simule financiamento em tempo real com os principais bancos. Caixa, Bradesco, Itaú e BB — sem sair do chat.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📅</div>
+        <h3>Agendamento Automático</h3>
+        <p>Agende visitas diretamente pelo chat. Corretor notificado, confirmação por WhatsApp, lembretes automáticos.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🔔</div>
+        <h3>Alertas Personalizados</h3>
+        <p>Receba notificações quando novos imóveis do seu perfil entram no mercado. Seja o primeiro a visitar.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📊</div>
+        <h3>Memória do Lead</h3>
+        <p>A IA lembra de todas suas preferências. Cada conversa é uma continuação, não um recomeço. Experiência verdadeiramente personalizada.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ FOOTER ════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <div class="logo-mark">JA</div>
+          <div class="logo-text-group">
+            <span class="logo-brand">J.Dall'Agnol</span>
+            <span class="logo-sub">Imóveis Premium</span>
+          </div>
+        </a>
+        <p>Referência em imóveis de alto padrão em Concórdia e região oeste de Santa Catarina. Atendimento premium com tecnologia de ponta.</p>
+      </div>
+      <div>
+        <h4>Imóveis</h4>
+        <a href="#">Comprar</a>
+        <a href="#">Alugar</a>
+        <a href="#">Lançamentos</a>
+        <a href="#">Comerciais</a>
+      </div>
+      <div>
+        <h4>Serviços</h4>
+        <a href="#">Financiamento</a>
+        <a href="#">Avaliação</a>
+        <a href="#">Consultoria</a>
+        <a href="#">Anuncie</a>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <a href="#">(49) 3444-0000</a>
+        <a href="#">contato@jdallagnol.com.br</a>
+        <a href="#">Rua Marechal Deodoro, Centro</a>
+        <a href="#">Concórdia — SC</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 J.Dall'Agnol Imóveis. CRECI: 12.345-J. Todos os direitos reservados.</span>
+      <span>Powered by Inteligência Artificial</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ════════ CHAT WIDGET ════════ -->
+<button class="chat-toggle" id="chatToggle" onclick="toggleChat()" aria-label="Abrir chat">
+  <svg class="chat-icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  <svg class="close-icon" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+  <span class="badge" id="chatBadge" style="display:none">1</span>
+</button>
+
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-header">
+    <div class="chat-avatar">
+      JA
+      <div class="online"></div>
+    </div>
+    <div class="chat-header-info">
+      <h3>Dall'Agnol IA</h3>
+      <p>Consultor Imobiliário • Online</p>
+    </div>
+  </div>
+
+  <div class="chat-messages" id="chatMessages">
+    <!-- Welcome message -->
+    <div class="msg bot">
+      <div class="msg-avatar">JA</div>
+      <div class="msg-content">
+        <div class="msg-bubble">
+          Olá! 👋 Sou o consultor imobiliário inteligente da <strong>J.Dall'Agnol</strong>.<br><br>
+          Posso ajudar você a encontrar o imóvel ideal, simular financiamento ou agendar uma visita.<br><br>
+          O que você está procurando?
+        </div>
+        <div class="msg-time">Agora</div>
+        <div class="suggestions">
+          <span class="sug-chip" onclick="sendSuggestion('Quero comprar um imóvel')">🏠 Comprar</span>
+          <span class="sug-chip" onclick="sendSuggestion('Estou procurando algo para alugar')">🔑 Alugar</span>
+          <span class="sug-chip" onclick="sendSuggestion('Quero simular um financiamento')">💰 Financiamento</span>
+          <span class="sug-chip" onclick="sendSuggestion('Quero anunciar meu imóvel')">📋 Anunciar</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chat-input">
+    <div class="chat-input-row">
+      <input type="text" id="chatInput" placeholder="Digite sua mensagem..." onkeydown="handleChatKey(event)" oninput="updateSendBtn()">
+      <button class="chat-send" id="chatSend" onclick="sendMessage()" disabled>
+        <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+      </button>
+    </div>
+    <div class="chat-footer">Powered by IA • J.Dall'Agnol Imóveis</div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// J.Dall'Agnol — Agent IA Controller
+// ═══════════════════════════════════════════
+
+const API_BASE = 'http://localhost:3001/api';
+
+// State
+let chatOpen = false;
+let leadId = null;
+let isTyping = false;
+
+// Elements
+const chatPanel = document.getElementById('chatPanel');
+const chatToggle = document.getElementById('chatToggle');
+const chatMessages = document.getElementById('chatMessages');
+const chatInput = document.getElementById('chatInput');
+const chatSend = document.getElementById('chatSend');
+const chatBadge = document.getElementById('chatBadge');
+const header = document.getElementById('header');
+
+// ── Chat Toggle ──
+function toggleChat() {
+  chatOpen = !chatOpen;
+  chatPanel.classList.toggle('open', chatOpen);
+  chatToggle.classList.toggle('open', chatOpen);
+  chatBadge.style.display = 'none';
+  if (chatOpen) setTimeout(() => chatInput.focus(), 350);
+}
+
+function openChat() {
+  if (!chatOpen) toggleChat();
+}
+
+// ── Header scroll ──
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ── Send Message ──
+async function sendMessage() {
+  const text = chatInput.value.trim();
+  if (!text || isTyping) return;
+
+  // Add user message
+  addMessage(text, 'user');
+  chatInput.value = '';
+  updateSendBtn();
+
+  // Show typing
+  showTyping();
+
+  try {
+    // Call API
+    const response = await fetch(`${API_BASE}/chat`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        mensagem: text,
+        lead_id: leadId,
+      }),
+    });
+
+    const data = await response.json();
+
+    // Save lead ID
+    if (data.lead_id) leadId = data.lead_id;
+
+    // Remove typing & add response
+    removeTyping();
+    addBotResponse(data.resposta, data.imoveis, data.sugestoes);
+  } catch (err) {
+    removeTyping();
+    // Fallback — local response
+    const fallback = generateLocalResponse(text);
+    addBotResponse(fallback.text, [], fallback.suggestions);
+  }
+}
+
+function sendSuggestion(text) {
+  chatInput.value = text;
+  sendMessage();
+}
+
+function handleChatKey(e) {
+  updateSendBtn();
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+}
+
+function updateSendBtn() {
+  chatSend.disabled = !chatInput.value.trim();
+}
+
+// ── Message Rendering ──
+function addMessage(content, type = 'bot') {
+  const msg = document.createElement('div');
+  msg.className = `msg ${type}`;
+  const time = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  const avatar = type === 'bot' ? 'JA' : 'EU';
+
+  msg.innerHTML = `
+    <div class="msg-avatar">${avatar}</div>
+    <div class="msg-content">
+      <div class="msg-bubble">${content}</div>
+      <div class="msg-time">${time}</div>
+    </div>
+  `;
+
+  chatMessages.appendChild(msg);
+  scrollToBottom();
+}
+
+function addBotResponse(text, imoveis = [], sugestoes = []) {
+  const msg = document.createElement('div');
+  msg.className = 'msg bot';
+  const time = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+
+  let extra = '';
+
+  // Property cards
+  if (imoveis && imoveis.length > 0) {
+    extra += '<div class="prop-cards">';
+    imoveis.slice(0, 3).forEach(i => {
+      const img = i.imagem || `https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=300&h=200&fit=crop`;
+      extra += `
+        <div class="prop-card" onclick="sendSuggestion('Quero saber mais sobre: ${i.titulo}')">
+          <div class="prop-card-inner">
+            <img class="prop-img" src="${img}" alt="${i.titulo}" loading="lazy">
+            <div class="prop-info">
+              <span class="prop-tag">${i.tag || 'Venda'}</span>
+              <h4>${i.titulo}</h4>
+              <div class="prop-meta">
+                <span>📍 ${i.bairro}</span>
+                ${i.quartos ? `<span>🛏️ ${i.quartos} quartos</span>` : ''}
+                ${i.area ? `<span>📐 ${i.area}m²</span>` : ''}
+              </div>
+              <div class="prop-price">${formatCurrency(i.valor)}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+    extra += '</div>';
+  }
+
+  // Suggestions
+  if (sugestoes && sugestoes.length > 0) {
+    extra += '<div class="suggestions">';
+    sugestoes.forEach(s => {
+      extra += `<span class="sug-chip" onclick="sendSuggestion('${s}')">${s}</span>`;
+    });
+    extra += '</div>';
+  }
+
+  msg.innerHTML = `
+    <div class="msg-avatar">JA</div>
+    <div class="msg-content">
+      <div class="msg-bubble">${text}</div>
+      <div class="msg-time">${time}</div>
+      ${extra}
+    </div>
+  `;
+
+  chatMessages.appendChild(msg);
+  scrollToBottom();
+}
+
+function showTyping() {
+  isTyping = true;
+  const typing = document.createElement('div');
+  typing.className = 'msg bot';
+  typing.id = 'typingIndicator';
+  typing.innerHTML = `
+    <div class="msg-avatar">JA</div>
+    <div class="msg-content">
+      <div class="typing"><span></span><span></span><span></span></div>
+    </div>
+  `;
+  chatMessages.appendChild(typing);
+  scrollToBottom();
+}
+
+function removeTyping() {
+  isTyping = false;
+  const el = document.getElementById('typingIndicator');
+  if (el) el.remove();
+}
+
+function scrollToBottom() {
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function formatCurrency(value) {
+  if (!value) return '';
+  return `R$ ${Number(value).toLocaleString('pt-BR')}`;
+}
+
+// ── Local Fallback Responses ──
+function generateLocalResponse(text) {
+  const m = text.toLowerCase();
+
+  if (/comprar|compra|casa|apartamento/.test(m)) {
+    return {
+      text: 'Ótimo! Para encontrar o imóvel ideal, me conta: qual bairro você prefere? Quantos quartos? E qual seu orçamento?',
+      suggestions: ['Centro', 'Nova Concórdia', 'Até R$ 500 mil']
+    };
+  }
+  if (/alugar|aluguel/.test(m)) {
+    return {
+      text: 'Temos ótimas opções de aluguel! Me conta: qual região e faixa de valor?',
+      suggestions: ['Apartamento', 'Casa', 'Sala comercial']
+    };
+  }
+  if (/financ|simul/.test(m)) {
+    return {
+      text: 'Posso simular um financiamento! Trabalhamos com Caixa, Bradesco, Itaú e BB. Qual valor você pretende financiar?',
+      suggestions: ['Até R$ 300 mil', 'R$ 300-500 mil', 'Acima de R$ 500 mil']
+    };
+  }
+  if (/agendar|visita|conhecer/.test(m)) {
+    return {
+      text: 'Claro! Para agendar uma visita, me informe: qual imóvel, dia e horário preferido?',
+      suggestions: ['Ver imóveis disponíveis', 'Amanhã de manhã', 'Sábado à tarde']
+    };
+  }
+
+  return {
+    text: 'Posso ajudar com compra, aluguel, financiamento ou agendamento de visitas. O que você precisa?',
+    suggestions: ['Comprar', 'Alugar', 'Financiamento', 'Agendar visita']
+  };
+}
+
+// ── Proactive engagement ──
+let idleTimer;
+function resetIdleTimer() {
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(() => {
+    if (!chatOpen) {
+      chatBadge.style.display = 'grid';
+      chatBadge.textContent = '💬';
+    }
+  }, 30000);
+}
+
+document.addEventListener('click', resetIdleTimer);
+document.addEventListener('keypress', resetIdleTimer);
+resetIdleTimer();
+
+// ── Exit intent ──
+document.addEventListener('mouseleave', (e) => {
+  if (e.clientY < 10 && !chatOpen && !sessionStorage.getItem('exitShown')) {
+    sessionStorage.setItem('exitShown', '1');
+    openChat();
+    setTimeout(() => {
+      addBotResponse(
+        'Antes de sair! 😊 Posso encontrar imóveis que combinam com seu perfil. Me conta o que você procura?',
+        [],
+        ['Comprar casa', 'Alugar apartamento', 'Ver financiamento']
+      );
+    }, 500);
+  }
+});
+</script>
+</body>
+</html>

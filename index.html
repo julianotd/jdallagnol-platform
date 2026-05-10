@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J.Dall'Agnol Imóveis — Assistente IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --brand:#1B3A5C;
+  --brand-light:#2A5A8C;
+  --brand-dark:#0F2440;
+  --accent:#C8A45C;
+  --accent-light:#E8C878;
+  --bg:#F5F3EF;
+  --surface:#FFFFFF;
+  --text:#1A1A2E;
+  --text-secondary:#6B7280;
+  --text-light:#9CA3AF;
+  --border:#E5E1D8;
+  --success:#22C55E;
+  --shadow:0 4px 24px rgba(27,58,92,.08);
+  --shadow-lg:0 12px 48px rgba(27,58,92,.12);
+  --radius:16px;
+  --radius-sm:10px;
+  --font:'Inter',system-ui,-apple-system,sans-serif;
+  --font-display:'Playfair Display',Georgia,serif;
+}
+html{font-size:16px}
+body{
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── HEADER ── */
+.site-header{
+  background:var(--brand-dark);
+  padding:.75rem 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:100;
+  box-shadow:0 2px 12px rgba(0,0,0,.15);
+}
+.logo{display:flex;align-items:center;gap:.75rem;text-decoration:none}
+.logo-icon{
+  width:42px;height:42px;
+  background:var(--accent);
+  border-radius:8px;
+  display:grid;place-items:center;
+  font-family:var(--font-display);
+  font-weight:700;font-size:1.1rem;color:var(--brand-dark);
+}
+.logo-text{color:#fff;font-family:var(--font-display);font-size:1.25rem;font-weight:600;letter-spacing:.02em}
+.logo-sub{color:var(--accent-light);font-size:.7rem;font-weight:400;letter-spacing:.12em;text-transform:uppercase;display:block;margin-top:-2px}
+.header-cta{
+  background:var(--accent);color:var(--brand-dark);
+  padding:.6rem 1.5rem;border-radius:8px;
+  font-weight:600;font-size:.85rem;
+  text-decoration:none;transition:all .2s;
+  border:none;cursor:pointer;
+}
+.header-cta:hover{background:var(--accent-light);transform:translateY(-1px)}
+
+/* ── HERO ── */
+.hero{
+  background:linear-gradient(135deg,var(--brand) 0%,var(--brand-dark) 100%);
+  padding:4rem 2rem 3rem;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z' fill='none' stroke='%23ffffff08' stroke-width='1'/%3E%3C/svg%3E") repeat;
+  opacity:.3;
+}
+.hero-content{position:relative;z-index:1;max-width:720px;margin:0 auto}
+.hero h1{
+  font-family:var(--font-display);color:#fff;
+  font-size:2.6rem;font-weight:700;line-height:1.15;
+  margin-bottom:.75rem;
+}
+.hero h1 span{color:var(--accent)}
+.hero p{color:rgba(255,255,255,.7);font-size:1.05rem;line-height:1.6;max-width:520px;margin:0 auto 2rem}
+
+/* ── AGENT CONTAINER ── */
+.agent-wrap{
+  max-width:960px;margin:-2rem auto 3rem;
+  padding:0 1.5rem;position:relative;z-index:10;
+}
+.agent-container{
+  background:var(--surface);
+  border-radius:20px;
+  box-shadow:var(--shadow-lg);
+  overflow:hidden;
+  display:grid;
+  grid-template-columns:320px 1fr;
+  min-height:580px;
+  border:1px solid var(--border);
+}
+
+/* ── SIDEBAR ── */
+.agent-sidebar{
+  background:linear-gradient(180deg,var(--brand) 0%,var(--brand-dark) 100%);
+  padding:2rem 1.5rem;
+  display:flex;flex-direction:column;
+  color:#fff;
+}
+.agent-avatar{
+  width:80px;height:80px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-light));
+  border-radius:20px;
+  display:grid;place-items:center;
+  margin:0 auto 1.25rem;
+  box-shadow:0 8px 24px rgba(200,164,92,.3);
+  position:relative;
+}
+.agent-avatar svg{width:40px;height:40px;fill:var(--brand-dark)}
+.agent-avatar .pulse{
+  position:absolute;bottom:-4px;right:-4px;
+  width:18px;height:18px;
+  background:var(--success);
+  border-radius:50%;
+  border:3px solid var(--brand);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.4)}
+  50%{box-shadow:0 0 0 8px rgba(34,197,94,0)}
+}
+.agent-name{
+  font-family:var(--font-display);
+  font-size:1.2rem;font-weight:600;
+  text-align:center;margin-bottom:.25rem;
+}
+.agent-role{
+  font-size:.75rem;color:var(--accent-light);
+  text-align:center;text-transform:uppercase;
+  letter-spacing:.1em;margin-bottom:1.5rem;
+}
+.agent-status{
+  display:flex;align-items:center;gap:.5rem;
+  font-size:.8rem;color:rgba(255,255,255,.7);
+  justify-content:center;margin-bottom:2rem;
+}
+.agent-status .dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--success);animation:pulse 2s infinite;
+}
+
+/* Quick actions */
+.quick-actions{flex:1;display:flex;flex-direction:column;gap:.5rem}
+.quick-actions label{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--accent-light);margin-bottom:.25rem}
+.quick-btn{
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.1);
+  color:#fff;
+  padding:.7rem 1rem;
+  border-radius:var(--radius-sm);
+  font-size:.82rem;
+  cursor:pointer;
+  transition:all .2s;
+  text-align:left;
+  display:flex;align-items:center;gap:.6rem;
+}
+.quick-btn:hover{background:rgba(255,255,255,.15);transform:translateX(4px)}
+.quick-btn .icon{font-size:1.1rem;flex-shrink:0}
+
+/* Sidebar footer */
+.sidebar-footer{
+  margin-top:auto;
+  padding-top:1.5rem;
+  border-top:1px solid rgba(255,255,255,.1);
+}
+.sidebar-footer p{
+  font-size:.7rem;color:rgba(255,255,255,.4);
+  text-align:center;line-height:1.5;
+}
+
+/* ── CHAT AREA ── */
+.chat-area{display:flex;flex-direction:column}
+.chat-header{
+  padding:1.25rem 1.5rem;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.chat-header h3{font-size:.95rem;font-weight:600;color:var(--text)}
+.chat-header .badge{
+  background:var(--accent);color:var(--brand-dark);
+  font-size:.65rem;font-weight:700;
+  padding:.2rem .6rem;border-radius:20px;
+  text-transform:uppercase;letter-spacing:.08em;
+}
+
+/* Messages */
+.messages{
+  flex:1;padding:1.5rem;
+  overflow-y:auto;
+  display:flex;flex-direction:column;gap:1rem;
+  max-height:400px;
+  scroll-behavior:smooth;
+}
+.messages::-webkit-scrollbar{width:5px}
+.messages::-webkit-scrollbar-thumb{background:var(--border);border-radius:10px}
+
+.msg{display:flex;gap:.75rem;max-width:85%;animation:msgIn .3s ease}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.msg.bot{align-self:flex-start}
+.msg.user{align-self:flex-end;flex-direction:row-reverse}
+
+.msg-avatar{
+  width:32px;height:32px;
+  border-radius:10px;flex-shrink:0;
+  display:grid;place-items:center;
+  font-size:.75rem;font-weight:600;
+}
+.msg.bot .msg-avatar{background:var(--brand);color:#fff}
+.msg.user .msg-avatar{background:var(--accent);color:var(--brand-dark)}
+
+.msg-bubble{
+  padding:.85rem 1.1rem;
+  border-radius:14px;
+  font-size:.88rem;line-height:1.55;
+}
+.msg.bot .msg-bubble{
+  background:var(--bg);
+  color:var(--text);
+  border-bottom-left-radius:4px;
+}
+.msg.user .msg-bubble{
+  background:var(--brand);
+  color:#fff;
+  border-bottom-right-radius:4px;
+}
+.msg-time{
+  font-size:.65rem;color:var(--text-light);
+  margin-top:.35rem;
+}
+.msg.user .msg-time{text-align:right}
+
+/* Typing indicator */
+.typing{display:flex;gap:4px;padding:.85rem 1.1rem;background:var(--bg);border-radius:14px;border-bottom-left-radius:4px;width:fit-content}
+.typing span{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--text-light);
+  animation:typingDot 1.4s infinite;
+}
+.typing span:nth-child(2){animation-delay:.2s}
+.typing span:nth-child(3){animation-delay:.4s}
+@keyframes typingDot{
+  0%,60%,100%{transform:translateY(0);opacity:.4}
+  30%{transform:translateY(-6px);opacity:1}
+}
+
+/* ── INPUT ── */
+.chat-input{
+  padding:1rem 1.5rem;
+  border-top:1px solid var(--border);
+  display:flex;gap:.75rem;align-items:flex-end;
+}
+.input-wrap{
+  flex:1;position:relative;
+}
+.input-wrap textarea{
+  width:100%;
+  border:1.5px solid var(--border);
+  border-radius:12px;
+  padding:.85rem 1rem;
+  font-family:var(--font);
+  font-size:.88rem;
+  resize:none;
+  min-height:44px;max-height:120px;
+  transition:border-color .2s,box-shadow .2s;
+  background:var(--bg);
+  color:var(--text);
+  outline:none;
+}
+.input-wrap textarea:focus{
+  border-color:var(--brand);
+  box-shadow:0 0 0 3px rgba(27,58,92,.1);
+}
+.input-wrap textarea::placeholder{color:var(--text-light)}
+.send-btn{
+  width:44px;height:44px;
+  background:var(--brand);
+  border:none;border-radius:12px;
+  color:#fff;cursor:pointer;
+  display:grid;place-items:center;
+  transition:all .2s;
+  flex-shrink:0;
+}
+.send-btn:hover{background:var(--brand-light);transform:scale(1.05)}
+.send-btn:active{transform:scale(.95)}
+.send-btn svg{width:20px;height:20px;fill:currentColor}
+.send-btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+/* ── PROPERTY CARDS IN CHAT ── */
+.prop-cards{display:flex;flex-direction:column;gap:.75rem;margin-top:.5rem}
+.prop-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+  transition:all .2s;
+  cursor:pointer;
+}
+.prop-card:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.prop-card-inner{display:flex;gap:1rem}
+.prop-img{
+  width:110px;height:90px;
+  object-fit:cover;flex-shrink:0;
+}
+.prop-info{padding:.6rem .6rem .6rem 0;flex:1}
+.prop-info .tag{
+  display:inline-block;
+  background:var(--accent);color:var(--brand-dark);
+  font-size:.6rem;font-weight:700;
+  padding:.15rem .5rem;border-radius:4px;
+  text-transform:uppercase;letter-spacing:.06em;
+  margin-bottom:.3rem;
+}
+.prop-info h4{font-size:.82rem;font-weight:600;color:var(--text);margin-bottom:.2rem;line-height:1.3}
+.prop-info .meta{font-size:.72rem;color:var(--text-secondary);display:flex;gap:.6rem;flex-wrap:wrap}
+.prop-info .meta span{display:flex;align-items:center;gap:.25rem}
+.prop-info .price{font-size:.95rem;font-weight:700;color:var(--brand);margin-top:.3rem}
+
+/* ── SUGGESTIONS ── */
+.suggestions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.sug-chip{
+  background:var(--surface);
+  border:1px solid var(--brand);
+  color:var(--brand);
+  padding:.4rem .85rem;
+  border-radius:20px;
+  font-size:.75rem;font-weight:500;
+  cursor:pointer;
+  transition:all .2s;
+}
+.sug-chip:hover{background:var(--brand);color:#fff}
+
+/* ── FEATURES GRID ── */
+.features{
+  max-width:960px;margin:0 auto 3rem;
+  padding:0 1.5rem;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1.25rem;
+}
+.feat-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:1.75rem;
+  text-align:center;
+  transition:all .3s;
+}
+.feat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.feat-icon{
+  width:52px;height:52px;
+  background:linear-gradient(135deg,var(--brand),var(--brand-light));
+  border-radius:14px;
+  display:grid;place-items:center;
+  margin:0 auto 1rem;
+  font-size:1.4rem;
+}
+.feat-card h3{font-size:.95rem;font-weight:600;margin-bottom:.4rem}
+.feat-card p{font-size:.8rem;color:var(--text-secondary);line-height:1.5}
+
+/* ── FOOTER ── */
+.site-footer{
+  background:var(--brand-dark);
+  color:rgba(255,255,255,.5);
+  text-align:center;
+  padding:1.5rem;
+  font-size:.75rem;
+  margin-top:auto;
+}
+.site-footer a{color:var(--accent-light);text-decoration:none}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .agent-container{grid-template-columns:1fr;min-height:auto}
+  .agent-sidebar{
+    flex-direction:row;flex-wrap:wrap;
+    padding:1.25rem;
+    align-items:center;gap:1rem;
+  }
+  .agent-avatar{width:48px;height:48px;margin:0;border-radius:12px}
+  .agent-avatar svg{width:24px;height:24px}
+  .agent-name{font-size:1rem;text-align:left}
+  .agent-role{text-align:left;margin-bottom:0;font-size:.65rem}
+  .agent-status{margin-bottom:0}
+  .quick-actions{
+    flex-direction:row;flex-wrap:wrap;
+    width:100%;gap:.4rem;
+    padding-top:.75rem;
+    border-top:1px solid rgba(255,255,255,.1);
+  }
+  .quick-actions label{width:100%;margin-bottom:0}
+  .quick-btn{padding:.5rem .75rem;font-size:.75rem}
+  .sidebar-footer{display:none}
+  .messages{max-height:320px;padding:1rem}
+  .features{grid-template-columns:1fr}
+  .hero h1{font-size:1.8rem}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <a href="#" class="logo">
+    <div class="logo-icon">JA</div>
+    <div>
+      <span class="logo-text">J.Dall'Agnol</span>
+      <span class="logo-sub">Imóveis</span>
+    </div>
+  </a>
+  <button class="header-cta" onclick="scrollToAgent()">💬 Fale com nosso Agente IA</button>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Encontre o imóvel <span>perfeito</span> com inteligência artificial</h1>
+    <p>Nosso agente IA entende suas necessidades e encontra as melhores opções em Concórdia e região. Conversa natural, resultados precisos.</p>
+  </div>
+</section>
+
+<!-- AGENT CHAT -->
+<div class="agent-wrap" id="agent">
+  <div class="agent-container">
+    <!-- Sidebar -->
+    <aside class="agent-sidebar">
+      <div class="agent-avatar">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+        <div class="pulse"></div>
+      </div>
+      <div class="agent-name">Dall'Agnol IA</div>
+      <div class="agent-role">Consultor Imobiliário</div>
+      <div class="agent-status"><div class="dot"></div> Online agora</div>
+
+      <div class="quick-actions">
+        <label>Ações rápidas</label>
+        <button class="quick-btn" onclick="sendQuick('Quero comprar um imóvel em Concórdia')"><span class="icon">🏠</span> Comprar</button>
+        <button class="quick-btn" onclick="sendQuick('Estou procurando um imóvel para alugar')"><span class="icon">🔑</span> Alugar</button>
+        <button class="quick-btn" onclick="sendQuick('Quero financiar um imóvel, como funciona?')"><span class="icon">💰</span> Financiamento</button>
+        <button class="quick-btn" onclick="sendQuick('Quero anunciar meu imóvel com vocês')"><span class="icon">📋</span> Anunciar</button>
+      </div>
+
+      <div class="sidebar-footer">
+        <p>Powered by Inteligência Artificial<br>© 2024 J.Dall'Agnol Imóveis<br>CRECI: 12.345-J</p>
+      </div>
+    </aside>
+
+    <!-- Chat -->
+    <div class="chat-area">
+      <div class="chat-header">
+        <h3>Conversa com o Agente</h3>
+        <span class="badge">IA Ativa</span>
+      </div>
+
+      <div class="messages" id="messages">
+        <!-- Bot welcome -->
+        <div class="msg bot">
+          <div class="msg-avatar">JA</div>
+          <div>
+            <div class="msg-bubble">
+              Olá! 👋 Sou o assistente virtual da <strong>J.Dall'Agnol Imóveis</strong>.<br><br>
+              Posso ajudar você a encontrar o imóvel ideal, tirar dúvidas sobre financiamento, agendar visitas ou calcular o valor do seu property.<br><br>
+              Como posso te ajudar hoje?
+            </div>
+            <div class="msg-time">Agora</div>
+            <div class="suggestions">
+              <span class="sug-chip" onclick="sendQuick('Quero comprar uma casa')">Comprar casa</span>
+              <span class="sug-chip" onclick="sendQuick('Apartamento para alugar')">Alugar apartamento</span>
+              <span class="sug-chip" onclick="sendQuick('Simular financiamento')">Simular financiamento</span>
+              <span class="sug-chip" onclick="sendQuick('Agendar uma visita')">Agendar visita</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input -->
+      <div class="chat-input">
+        <div class="input-wrap">
+          <textarea id="userInput" placeholder="Digite sua mensagem..." rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+        </div>
+        <button class="send-btn" id="sendBtn" onclick="sendMessage()" disabled>
+          <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="feat-card">
+    <div class="feat-icon">🤖</div>
+    <h3>IA Contextual</h3>
+    <p>Entende linguagem natural e suas preferências para sugestões personalizadas.</p>
+  </div>
+  <div class="feat-card">
+    <div class="feat-icon">⚡</div>
+    <h3>Resposta Instantânea</h3>
+    <p>Sem filas, sem espera. Respostas imediatas 24 horas por dia, 7 dias por semana.</p>
+  </div>
+  <div class="feat-card">
+    <div class="feat-icon">🎯</div>
+    <h3>Busca Inteligente</h3>
+    <p>Encontra imóveis com base em localização, orçamento, estilo de vida e mais.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  © 2024 <a href="#">J.Dall'Agnol Imóveis</a> — Concórdia, SC · CRECI: 12.345-J · Todos os direitos reservados.
+</footer>
+
+<script>
+// ── State ──
+const input = document.getElementById('userInput');
+const sendBtn = document.getElementById('sendBtn');
+const messagesEl = document.getElementById('messages');
+
+// Expose to global for testing
+window._agent = { input, sendBtn, messagesEl };
+
+// ── Property Database (simulated) ──
+const properties = [
+  { id:1, type:'Casa', title:'Casa em Centro — 3 quartos', location:'Centro, Concórdia', price:'R$ 485.000', area:'180m²', rooms:3, garage:2, img:'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=300&h=200&fit=crop', tag:'Venda' },
+  { id:2, type:'Apartamento', title:'Amplo apartamento — 2 quartos', location:'Bairro Universitário, Concórdia', price:'R$ 2.200/mês', area:'85m²', rooms:2, garage:1, img:'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=300&h=200&fit=crop', tag:'Aluguel' },
+  { id:3, type:'Casa', title:'Casa em condomínio — 4 quartos', location:'Bairro Nova Concórdia', price:'R$ 720.000', area:'250m²', rooms:4, garage:3, img:'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=300&h=200&fit=crop', tag:'Venda' },
+  { id:4, type:'Terreno', title:'Terreno em localização privilegiada', location:'Bairro Primavera, Concórdia', price:'R$ 189.000', area:'450m²', rooms:0, garage:0, img:'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=300&h=200&fit=crop', tag:'Venda' },
+  { id:5, type:'Sala Comercial', title:'Sala comercial — centro', location:'Centro, Concórdia', price:'R$ 1.800/mês', area:'45m²', rooms:0, garage:1, img:'https://images.unsplash.com/photo-1497366216548-37526070297c?w=300&h=200&fit=crop', tag:'Aluguel' },
+];
+
+// ── Intent Detection ──
+function detectIntent(msg) {
+  const m = msg.toLowerCase();
+
+  if (/comprar|compra|casa|apartamento|imóvel|imovel|adquirir/.test(m)) return 'buy';
+  if (/alugar|aluguel|locaç|locação|alug/.test(m)) return 'rent';
+  if (/financ|parcel|banco|juros|hipoteca|credito|crédito/.test(m)) return 'finance';
+  if (/anunc|vender|venda|publicar|meu imóvel/.test(m)) return 'list';
+  if (/agendar|visita|conhecer|ver o imóvel|ver imovel/.test(m)) return 'visit';
+  if (/preço|valor|quanto custa|tabela/.test(m)) return 'price';
+  if (/local|onde|bairro|região|regiao|endereço|endereco/.test(m)) return 'location';
+  if (/quarto|dormitóri|suite|garagem|vaga/.test(m)) return 'rooms';
+  if (/obrigad|valeu|agradeç|tchau|até/.test(m)) return 'thanks';
+  if (/olá|oi|bom dia|boa tarde|boa noite|hey|hello/.test(m)) return 'greet';
+  return 'general';
+}
+
+// ── Response Generator ──
+function generateResponse(intent, userMsg) {
+  const responses = {
+    greet: {
+      text: 'Olá! 😊 Bem-vindo à J.Dall'Agnol Imóveis! Estou aqui para ajudar você a encontrar o imóvel perfeito. O que você está procurando?',
+      suggestions: ['Quero comprar', 'Quero alugar', 'Simular financiamento']
+    },
+    buy: {
+      text: 'Ótimo! Temos excelentes opções de venda em Concórdia e região. Para encontrar o imóvel ideal para você, me conta:<br><br>📍 <strong>Qual bairro ou região você prefere?</strong><br>🛏️ <strong>Quantos quartos precisa?</strong><br>💰 <strong>Qual seu orçamento?</strong><br><br>Ou se preferir, veja algumas opções em destaque:',
+      showProperties: true,
+      filter: p => p.tag === 'Venda',
+      suggestions: ['Centro', '3 quartos', 'Até R$ 500 mil']
+    },
+    rent: {
+      text: 'Perfeito! Temos ótimas opções de aluguel. Me conta suas preferências:<br><br>📍 <strong>Qual região prefere?</strong><br>🛏️ <strong>Quantos quartos?</strong><br>💰 <strong>Faixa de valor mensal?</strong><br><br>Aqui estão algumas opções disponíveis:',
+      showProperties: true,
+      filter: p => p.tag === 'Aluguel',
+      suggestions: ['Apartamento', 'Casa', 'Sala comercial']
+    },
+    finance: {
+      text: 'Claro! Posso te ajudar com informações sobre financiamento imobiliário. 🏦<br><br>Trabalhamos com os principais bancos:<br>• <strong>Caixa Econômica Federal</strong> — Taxas a partir de 8,99% a.a.<br>• <strong>Bradesco</strong> — Financiamento até 35 anos<br>• <strong>Itaú</strong> — Programa Casa Verde e Amarela<br>• <strong>BB</strong> — Condições especiais para servidores<br><br>📋 <strong>Documentos necessários:</strong><br>RG, CPF, comprovante de renda, extrato FGTS e certidão de casamento (se aplicável).<br><br>Quer que eu simule um financiamento para você?',
+      suggestions: ['Simular financiamento', 'Quais documentos?', 'Falar com corretor']
+    },
+    list: {
+      text: 'Excelente decisão! Anunciar com a J.Dall'Agnol Imóveis é garantia de visibilidade e profissionalismo. 📋<br><br><strong>O que oferecemos:</strong><br>• Fotos profissionais do imóvel<br>• Tour virtual 360°<br>• Divulgação em +15 portais<br>• Assessoria jurídica completa<br>• Acompanhamento em todas as etapas<br><br>📞 Para iniciar o processo, posso agendar uma visita técnica gratuita para avaliação do seu imóvel. Qual o melhor dia e horário?',
+      suggestions: ['Agendar avaliação', 'Quanto custa?', 'Ver portfólio']
+    },
+    visit: {
+      text: 'Claro! Fico feliz em agendar uma visita para você. 📅<br><br>Para agilizar, me informe:<br>• <strong>Qual imóvel você quer visitar?</strong> (se já escolheu)<br>• <strong>Qual o melhor dia?</strong><br>• <strong>Período preferido:</strong> manhã, tarde ou noite?<br><br>Nossos corretores estão disponíveis de segunda a sábado, das 8h às 18h.',
+      suggestions: ['Ver imóveis disponíveis', 'Visita amanhã', 'Falar com corretor']
+    },
+    price: {
+      text: 'Claro! Posso te ajudar com informações de preço. 💰<br><br>Nossos imóveis variam conforme tipo, localização e características. Para dar um panorama:<br><br>🏠 <strong>Casas em Concórdia:</strong> R$ 280 mil a R$ 1.2 milhões<br>🏢 <strong>Apartamentos:</strong> R$ 180 mil a R$ 650 mil<br>📐 <strong>Terrenos:</strong> R$ 80 mil a R$ 350 mil<br>🏢 <strong>Comerciais:</strong> R$ 1.500 a R$ 5.000/mês<br><br>Qual faixa de preço te interessa?',
+      suggestions: ['Até R$ 300 mil', 'R$ 300-500 mil', 'Acima de R$ 500 mil']
+    },
+    location: {
+      text: 'Concórdia tem bairros excelentes para morar! 📍<br><br>🏆 <strong>Mais procurados:</strong><br>• <strong>Centro</strong> — Comércio, serviços, vida noturna<br>• <strong>Universitário</strong> — Perto da UNOESC, jovem e acessível<br>• <strong>Nova Concórdia</strong> — Condomínios, área nobre<br>• <strong>Primavera</strong> — Residencial, tranquilo<br>• <strong>São Cristóvão</strong> — Crescimento, bom custo-benefício<br><br>Qual região te interessa mais?',
+      suggestions: ['Centro', 'Nova Concórdia', 'Ver todas']
+    },
+    rooms: {
+      text: 'Entendo! O número de quartos é fundamental. 🛏️<br><br>Temos opções de:<br>• <strong>1 quarto</strong> — Ideal para solteiros ou casais<br>• <strong>2 quartos</strong> — Perfeito para pequenas famílias<br>• <strong>3 quartos</strong> — Famílias em crescimento<br>• <strong>4+ quartos</strong> — Famílias grandes, suítes extras<br><br>Quantos quartos você precisa?',
+      suggestions: ['2 quartos', '3 quartos', '4+ quartos']
+    },
+    thanks: {
+      text: 'Por nada! 😊 Foi um prazer te ajudar. Se precisar de mais alguma coisa, é só chamar. Boa sorte na busca pelo imóvel perfeito!<br><br>📞 <strong>Contato:</strong> (49) 3444-0000<br>📍 <strong>Endereço:</strong> Rua Marechal Deodoro, Centro — Concórdia/SC',
+      suggestions: ['Voltar ao início', 'Ver mais imóveis']
+    },
+    general: {
+      text: 'Entendi! Deixa eu te ajudar melhor. Posso auxiliar com:<br><br>🏠 <strong>Compra</strong> de imóveis<br>🔑 <strong>Aluguel</strong> de imóveis<br>💰 <strong>Financiamento</strong> bancário<br>📋 <strong>Anúncio</strong> do seu imóvel<br>📅 <strong>Agendamento</strong> de visitas<br><br>O que você gostaria de saber?',
+      suggestions: ['Comprar imóvel', 'Alugar imóvel', 'Financiamento']
+    }
+  };
+
+  return responses[intent] || responses.general;
+}
+
+// ── Chat Functions ──
+function addMessage(content, type = 'bot', extra = '') {
+  const msg = document.createElement('div');
+  msg.className = `msg ${type}`;
+  const time = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  const avatar = type === 'bot' ? 'JA' : 'EU';
+
+  let html = `<div class="msg-avatar">${avatar}</div><div><div class="msg-bubble">${content}</div><div class="msg-time">${time}</div>${extra}</div>`;
+  msg.innerHTML = html;
+  messagesEl.appendChild(msg);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+}
+
+function addPropertyCards(props) {
+  if (!props || props.length === 0) return '';
+  let cards = '<div class="prop-cards">';
+  props.slice(0, 3).forEach(p => {
+    cards += `
+      <div class="prop-card" onclick="sendQuick('Quero saber mais sobre: ${p.title}')">
+        <div class="prop-card-inner">
+          <img class="prop-img" src="${p.img}" alt="${p.title}" loading="lazy">
+          <div class="prop-info">
+            <span class="tag">${p.tag}</span>
+            <h4>${p.title}</h4>
+            <div class="meta">
+              <span>📍 ${p.location}</span>
+              ${p.area ? `<span>📐 ${p.area}</span>` : ''}
+              ${p.rooms ? `<span>🛏️ ${p.rooms} quartos</span>` : ''}
+            </div>
+            <div class="price">${p.price}</div>
+          </div>
+        </div>
+      </div>`;
+  });
+  cards += '</div>';
+  return cards;
+}
+
+function addSuggestions(suggestions) {
+  if (!suggestions || suggestions.length === 0) return '';
+  let html = '<div class="suggestions">';
+  suggestions.forEach(s => {
+    html += `<span class="sug-chip" onclick="sendQuick('${s}')">${s}</span>`;
+  });
+  html += '</div>';
+  return html;
+}
+
+function showTyping() {
+  const typing = document.createElement('div');
+  typing.className = 'msg bot';
+  typing.id = 'typing';
+  typing.innerHTML = `<div class="msg-avatar">JA</div><div><div class="typing"><span></span><span></span><span></span></div></div>`;
+  messagesEl.appendChild(typing);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+}
+
+function removeTyping() {
+  const el = document.getElementById('typing');
+  if (el) el.remove();
+}
+
+function sendQuick(text) {
+  input.value = text;
+  sendMessage();
+}
+
+function sendMessage() {
+  const text = input.value.trim();
+  if (!text) return;
+
+  // Add user message
+  addMessage(text, 'user');
+  input.value = '';
+  input.style.height = 'auto';
+  sendBtn.disabled = true;
+
+  // Show typing
+  showTyping();
+
+  // Generate response
+  const delay = 600 + Math.random() * 1000;
+  setTimeout(() => {
+    removeTyping();
+    const intent = detectIntent(text);
+    const resp = generateResponse(intent, text);
+    let extra = '';
+    if (resp.showProperties) {
+      const filtered = resp.filter ? properties.filter(resp.filter) : properties;
+      extra += addPropertyCards(filtered);
+    }
+    if (resp.suggestions) {
+      extra += addSuggestions(resp.suggestions);
+    }
+    addMessage(resp.text, 'bot', extra);
+  }, delay);
+}
+
+function handleKey(e) {
+  sendBtn.disabled = !input.value.trim();
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    if (input.value.trim()) sendMessage();
+  }
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+  sendBtn.disabled = !el.value.trim();
+}
+
+function scrollToAgent() {
+  document.getElementById('agent').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+</script>
+</body>
+</html>

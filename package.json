@@ -1,0 +1,31 @@
+{
+  "name": "jdallagnol-platform",
+  "version": "2.5.0",
+  "description": "J.Dall'Agnol Imóveis — Plataforma Enterprise com IA",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "workers": "node src/workers/index.js",
+    "embeddings": "node -e \"import('./src/services/xml-import.js').then(m => m.gerarEmbeddings(process.env.TENANT_ID))\"",
+    "test": "node --test src/**/*.test.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "openai": "^4.28.0",
+    "@supabase/supabase-js": "^2.39.0",
+    "uuid": "^9.0.0",
+    "bullmq": "^5.1.0",
+    "ioredis": "^5.3.2"
+  },
+  "optionalDependencies": {
+    "bullmq": "^5.1.0",
+    "ioredis": "^5.3.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

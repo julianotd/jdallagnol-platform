@@ -1,0 +1,78 @@
+{
+  "name": "J.Dall'Agnol — Automação de Leads",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead-novo",
+        "responseMode": "onReceived",
+        "responseData": "allEntries"
+      },
+      "name": "Webhook: Lead Novo",
+      "type": "n8n-nodes-base.webhook",
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{$json[\"score\"]}}",
+              "operation": "largerEqual",
+              "value2": 50
+            }
+          ]
+        }
+      },
+      "name": "Lead Qualificado?",
+      "type": "n8n-nodes-base.if",
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "message": "🔥 *Lead Qualificado!*\n\nNome: {{$json[\"nome\"]}}\nWhatsApp: {{$json[\"whatsapp\"]}}\nInteresse: {{$json[\"preferencias\"][\"finalidade\"]}}\nFaixa: Até R$ {{$json[\"preferencias\"][\"valor_max\"]}}\nScore: {{$json[\"score\"]}}/100\n\n⚡ Ação recomendada: Contato imediato"
+      },
+      "name": "Notificar Corretor",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [650, 200]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 24
+            }
+          ]
+        }
+      },
+      "name": "Timer: Follow-up 24h",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [250, 500]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "follow-up",
+        "responseMode": "onReceived"
+      },
+      "name": "Webhook: Follow-up",
+      "type": "n8n-nodes-base.webhook",
+      "position": [450, 500]
+    }
+  ],
+  "connections": {
+    "Webhook: Lead Novo": {
+      "main": [
+        [{ "node": "Lead Qualificado?", "type": "main", "index": 0 }]
+      ]
+    },
+    "Lead Qualificado?": {
+      "main": [
+        [{ "node": "Notificar Corretor", "type": "main", "index": 0 }],
+        []
+      ]
+    }
+  }
+}

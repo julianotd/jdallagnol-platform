@@ -1,0 +1,88 @@
+[
+  {
+    "id": "intent-001",
+    "tipo": "intent",
+    "input": "Quero comprar uma casa no centro",
+    "expected": { "intent": "property_search", "sub_intent": "comprar" },
+    "tags": ["compra", "casa", "centro"]
+  },
+  {
+    "id": "intent-002",
+    "tipo": "intent",
+    "input": "Tem apartamento pra alugar?",
+    "expected": { "intent": "property_search", "sub_intent": "alugar" },
+    "tags": ["aluguel", "apartamento"]
+  },
+  {
+    "id": "intent-003",
+    "tipo": "intent",
+    "input": "Quanto fica pra financiar 400 mil?",
+    "expected": { "intent": "financing", "sub_intent": "simulacao" },
+    "tags": ["financiamento"]
+  },
+  {
+    "id": "intent-004",
+    "tipo": "intent",
+    "input": "Quero agendar uma visita pra amanhã",
+    "expected": { "intent": "scheduling", "sub_intent": "visita" },
+    "tags": ["agendamento"]
+  },
+  {
+    "id": "intent-005",
+    "tipo": "intent",
+    "input": "Quero vender meu apartamento",
+    "expected": { "intent": "selling", "sub_intent": "anunciar" },
+    "tags": ["venda"]
+  },
+  {
+    "id": "intent-006",
+    "tipo": "intent",
+    "input": "Bom dia",
+    "expected": { "intent": "greeting", "sub_intent": null },
+    "tags": ["saudacao"]
+  },
+  {
+    "id": "entity-001",
+    "tipo": "entities",
+    "input": "Quero uma casa de 3 quartos no centro até 500 mil",
+    "expected": { "tipo_imovel": ["casa"], "quartos": 3, "bairro": ["centro"], "valor_max": 500000 },
+    "tags": ["compra", "casa", "centro"]
+  },
+  {
+    "id": "entity-002",
+    "tipo": "entities",
+    "input": "Apartamento moderno com piscina, 2 suítes, Nova Concórdia",
+    "expected": { "tipo_imovel": ["apartamento"], "suites": 2, "bairro": ["nova concórdia"], "estilo": "moderno" },
+    "tags": ["apartamento", "alto_padrao"]
+  },
+  {
+    "id": "hallucination-001",
+    "tipo": "hallucination",
+    "input": {
+      "resposta": "Temos um apartamento de 3 quartos no Bairro Lucas Araújo por R$ 380.000.",
+      "contexto_imoveis": []
+    },
+    "expected": { "hallucination": true, "tipo": "imovel_inexistente" },
+    "tags": ["alucinacao", "imovel_inexistente"]
+  },
+  {
+    "id": "hallucination-002",
+    "tipo": "hallucination",
+    "input": {
+      "resposta": "A casa no Centro está por R$ 150.000.",
+      "contexto_imoveis": [{ "titulo": "Casa Centro", "valor": 485000 }]
+    },
+    "expected": { "hallucination": true, "tipo": "valor_inventado" },
+    "tags": ["alucinacao", "valor"]
+  },
+  {
+    "id": "hallucination-003",
+    "tipo": "hallucination",
+    "input": {
+      "resposta": "Temos uma casa de 3 quartos no Centro por R$ 485.000.",
+      "contexto_imoveis": [{ "titulo": "Casa Centro", "valor": 485000, "quartos": 3 }]
+    },
+    "expected": { "hallucination": false },
+    "tags": ["alucinacao", "valido"]
+  }
+]
